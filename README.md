@@ -31,10 +31,9 @@ flowchart LR
     B --> C
     B --> D
     C --> E
-    D -. Información complementaria .-> E
 ```
 
-PostgreSQL se utiliza para organizar los indicadores financieros y el detalle del crédito. MongoDB complementa el modelo con información descriptiva de las entidades. Power BI se conecta a la base relacional para construir las visualizaciones.
+PostgreSQL se utiliza para organizar los indicadores financieros y el detalle del crédito; es la fuente de datos indicada para Power BI. MongoDB almacena información descriptiva de las entidades como parte complementaria del proyecto, pero el PBIX publicado se documenta como conectado a PostgreSQL.
 
 ## Fuente y alcance de los datos
 
