@@ -1,13 +1,20 @@
-# Archivo de Power BI
+# Dashboards de Power BI
 
-En esta carpeta se encuentra el archivo de Power BI del proyecto:
+En esta carpeta se encuentra el archivo de Power BI del proyecto y capturas de sus páginas principales:
 
 - [PROYECTO.pbix](PROYECTO.pbix)
 
-## Dashboards incluidos
+## Solidez y eficiencia financiera
 
-1. **Solidez y eficiencia financiera:** comparación de indicadores relacionados con liquidez, patrimonio, eficiencia y estructura de activos.
-2. **Volumen de crédito:** análisis del crédito por entidad financiera, tipo de crédito, sector económico y provincia.
+Dashboard para comparar indicadores relacionados con liquidez, patrimonio, eficiencia y estructura de activos.
+
+![Dashboard de solidez y eficiencia financiera](Solidez_Eficiencia_Financiera.png)
+
+## Información crediticia
+
+Dashboard para analizar el volumen de crédito por entidad financiera, tipo de crédito, sector económico y provincia.
+
+![Dashboard de información crediticia](Información_Crediticia.png)
 
 ## Conexión a datos
 
@@ -34,6 +41,6 @@ La imagen del modelo se encuentra en [docs/Modelo_datos.png](../docs/Modelo_dato
 
 ## Importante
 
-El repositorio incluye el PBIX y la imagen del modelo, pero no distribuye una copia de la base PostgreSQL ni todos los scripts originales de preparación y carga. Por ello, el archivo no es autónomo: la actualización completa requiere reconstruir o proporcionar una base compatible con el modelo.
+El repositorio incluye el PBIX, las capturas y la imagen del modelo, pero no distribuye una copia de la base PostgreSQL ni todos los scripts originales de preparación y carga. Por ello, el archivo no es autónomo: la actualización completa requiere reconstruir o proporcionar una base compatible con el modelo.
 
 Consulta también el [informe del proyecto](../docs/Informe_Proyecto_Financiero.pdf) para conocer las fuentes, el proceso y el alcance del análisis.
