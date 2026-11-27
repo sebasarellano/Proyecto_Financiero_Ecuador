@@ -1,102 +1,160 @@
-# Pipeline ETL financiero con Python y MongoDB
+# Análisis del sistema financiero ecuatoriano
 
-Proyecto de ingeniería de datos que implementa un flujo **ETL (Extract, Transform, Load)** para preparar información financiera institucional y cargarla en colecciones de **MongoDB**. El código está orientado a datos del sector financiero ecuatoriano y utiliza Python para validar, normalizar y estructurar los archivos antes de su almacenamiento.
+Proyecto académico de **ingeniería, modelado y visualización de datos** enfocado en el análisis de los bancos privados del Ecuador. Integra información financiera cuantitativa y datos descriptivos de las entidades para explorar el comportamiento del crédito y comparar indicadores de solidez y eficiencia.
+
+El trabajo se desarrolló en el marco de las asignaturas **Bases de Datos Relacionales y No Relacionales** y **Visualización de Datos** de la Pontificia Universidad Católica del Ecuador (PUCE).
 
 ## Objetivo
 
-Automatizar la transformación de archivos tabulares a documentos NoSQL, separando la información por tipo de entidad, volumen de crédito y eventos de supervisión. El proyecto permite practicar validación de entradas, conexión segura a una base MongoDB y operaciones de carga repetibles.
+Construir una base de datos organizada que permita analizar información financiera de los bancos privados ecuatorianos y convertirla en visualizaciones útiles para comparar entidades, periodos y distribución del crédito.
+
+## Resultados del proyecto
+
+- Preparación y transformación de archivos financieros mediante Python.
+- Modelado relacional en PostgreSQL para organizar indicadores y registros de crédito.
+- Uso de MongoDB para complementar la información con documentos descriptivos de entidades.
+- Desarrollo de dos dashboards en Power BI:
+  - **Solidez y eficiencia financiera:** comparación de indicadores de liquidez, patrimonio, eficiencia y estructura de activos.
+  - **Volumen de crédito:** análisis por entidad, tipo de crédito, sector económico y provincia.
+- Documentación del proceso, modelo de datos y resultados principales.
+
+## Arquitectura general
+
+```mermaid
+flowchart LR
+    A[Superintendencia de Bancos<br/>Boletines financieros y volumen de crédito]
+    B[Python<br/>Limpieza y transformación]
+    C[(PostgreSQL<br/>Datos estructurados)]
+    D[(MongoDB<br/>Información documental)]
+    E[Power BI<br/>Dashboards]
+    A --> B
+    B --> C
+    B --> D
+    C --> E
+    D -. Información complementaria .-> E
+```
+
+PostgreSQL se utiliza para organizar los indicadores financieros y el detalle del crédito. MongoDB complementa el modelo con información descriptiva de las entidades. Power BI se conecta a la base relacional para construir las visualizaciones.
+
+## Fuente y alcance de los datos
+
+La fuente descrita en el informe es el **Portal Estadístico del Sector Financiero de la Superintendencia de Bancos del Ecuador**.
+
+- **Boletines financieros:** cortes trimestrales de marzo, junio, septiembre y diciembre; información trabajada principalmente desde 2023.
+- **Volumen de crédito:** archivos anuales con información de operaciones, monto otorgado, tipo de crédito, sector económico y ubicación.
+- **Alcance del análisis:** bancos privados del Ecuador.
+
+La cobertura exacta depende de los archivos utilizados en cada parte del proyecto. El script de MongoDB incluido en este repositorio espera archivos de volumen de crédito de 2023, 2024 y 2025.
+
+## Modelo de datos
+
+El modelo relacional utilizado en Power BI incluye las tablas:
+
+- `entidad`
+- `periodo`
+- `provincia`
+- `indicadores`
+- `volumen_credito`
+
+Vista del modelo:
+
+![Modelo de datos relacional](docs/Modelo_datos.png)
 
 ## Tecnologías
 
-- Python
-- pandas
-- PyMongo
-- MongoDB / MongoDB Atlas
-- python-dotenv
-- Excel como formato de entrada
-
-## Flujo de trabajo
-
-1. **Extracción:** lectura de los archivos Excel esperados desde la carpeta data/.
-2. **Validación:** comprobación de que los archivos requeridos existan y contengan las columnas necesarias.
-3. **Transformación:** normalización de valores faltantes y preparación de registros para su almacenamiento.
-4. **Conexión:** lectura de la cadena de conexión desde la variable de entorno MONGO_URI y verificación de conectividad.
-5. **Carga:** escritura en las colecciones de MongoDB mediante operaciones de actualización/inserción (*upsert*) para evitar borrar indiscriminadamente toda la colección antes de cargar datos.
-
-## Colecciones de destino
-
-| Colección | Contenido esperado |
+| Tecnología | Uso |
 |---|---|
-| perfiles_entidad | Perfiles o características de las entidades financieras |
-| volumen_credito_granular | Registros de volumen de crédito con mayor nivel de detalle |
-| eventos_supervision | Registros de eventos de supervisión |
+| Python | Limpieza, transformación y preparación de datos |
+| pandas / openpyxl | Procesamiento de archivos Excel |
+| PostgreSQL | Almacenamiento relacional |
+| MongoDB / PyMongo | Almacenamiento documental |
+| Power BI | Modelado y visualización |
+| python-dotenv | Configuración local de la conexión a MongoDB |
 
-La estructura exacta de cada documento depende de las columnas presentes en los archivos de entrada y de las transformaciones implementadas en el script.
+## Contenido del repositorio
 
-## Estructura del repositorio
+| Ruta | Descripción |
+|---|---|
+| [docs/Informe_Proyecto_Financiero.pdf](docs/Informe_Proyecto_Financiero.pdf) | Informe del proyecto y metodología |
+| [docs/Presentacion_Proyecto_Financiero.pdf](docs/Presentacion_Proyecto_Financiero.pdf) | Presentación de resultados |
+| [docs/Modelo_datos.png](docs/Modelo_datos.png) | Imagen del modelo relacional |
+| [powerbi/PROYECTO.pbix](powerbi/PROYECTO.pbix) | Archivo de Power BI |
+| [Carga_MongoDB_Financiero_Adaptado.py](Carga_MongoDB_Financiero_Adaptado.py) | Script de carga de datos a MongoDB |
+| [requirements.txt](requirements.txt) | Dependencias de Python |
+| [.env.example](.env.example) | Plantilla de configuración de MongoDB |
 
-- Carga_MongoDB_Financiero_Adaptado.py: script principal del proceso ETL.
-- requirements.txt: dependencias de Python.
-- .env.example: plantilla para configurar la conexión.
-- .gitignore: evita versionar archivos locales como credenciales y datos de entrada.
-- data/: carpeta local esperada para los archivos Excel de entrada; los archivos de datos no se distribuyen necesariamente con el repositorio.
+## Ejecutar el script de MongoDB
 
-## Requisitos previos
+Este repositorio incluye el script de carga a MongoDB. **No contiene todos los scripts originales de limpieza ni el esquema SQL utilizado para construir la base PostgreSQL**, por lo que el proyecto completo no se reproduce únicamente con una clonación.
 
-- Python 3.10 o una versión compatible.
-- Una instancia local de MongoDB o una cuenta de MongoDB Atlas.
-- Los tres archivos Excel de entrada esperados por el script.
+### Requisitos
 
-## Instalación y configuración
+- Python y pip.
+- Una instancia de MongoDB local o MongoDB Atlas.
+- Los archivos Excel de volumen de crédito requeridos por el script.
 
-1. Clona el repositorio y entra en la carpeta del proyecto.
-2. Crea y activa un entorno virtual:
+### Instalación
 
-   ~~~bash
-   python -m venv .venv
-   ~~~
+Clona el repositorio y accede a su carpeta:
 
-   En Windows:
+```bash
+git clone https://github.com/sebasarellano/Proyecto_Financiero_Ecuador.git
+cd Proyecto_Financiero_Ecuador
+python -m venv .venv
+```
 
-   ~~~powershell
-   .venv\Scripts\Activate.ps1
-   ~~~
+Activa el entorno virtual en Windows PowerShell:
 
-3. Instala las dependencias:
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-   ~~~bash
-   pip install -r requirements.txt
-   ~~~
+Instala las dependencias:
 
-4. Crea una copia local de .env.example con el nombre .env.
-5. En .env, configura MONGO_URI con tu propia cadena de conexión. No publiques ese archivo ni incluyas credenciales en el código.
-6. Coloca en data/ los archivos Excel requeridos por el script, con los nombres y las columnas que espera el código.
+```bash
+pip install -r requirements.txt
+```
 
-## Ejecución
+Crea un archivo local `.env` a partir de `.env.example` y configura tu propia variable `MONGO_URI`. No subas el archivo `.env` al repositorio.
 
-Desde la raíz del repositorio, ejecuta:
+Coloca en la carpeta `data/` estos archivos:
 
-~~~bash
+- `VOLUMEN_CREDITO_2023.xlsx`
+- `VOLUMEN_CREDITO_2024.xlsx`
+- `VOLUMEN_CREDITO_2025.xlsx`
+
+El script espera una hoja llamada `Volumen de Crédito` y las columnas que valida en el código. Ejecuta desde la raíz:
+
+```bash
 python Carga_MongoDB_Financiero_Adaptado.py
-~~~
+```
 
-El script comprueba la configuración de conexión y valida los archivos de entrada antes de iniciar la carga. La ejecución completa requiere una conexión válida y los archivos fuente correspondientes.
+La carga se realiza en la base `sector_financiero_ec` y utiliza las colecciones `perfiles_entidad`, `volumen_credito_granular` y `eventos_supervision`.
 
-## Seguridad e integridad de los datos
+### Consideraciones sobre los datos de MongoDB
 
-- La URI de MongoDB se configura mediante MONGO_URI; no uses credenciales reales en el repositorio.
-- Los archivos de entrada locales deben mantenerse fuera del control de versiones si contienen datos que no deben publicarse.
-- Las operaciones *upsert* permiten actualizar o insertar registros coincidentes, pero **no eliminan automáticamente documentos antiguos que ya no aparecen en una nueva versión de los archivos fuente**.
-- Si una ejecución se interrumpe, revisa las colecciones de destino antes de volver a procesar los datos.
-- La estructura del pipeline está documentada, pero la reproducción depende de disponer de los archivos de entrada y de una instancia MongoDB configurada.
+- Los perfiles de entidades y los eventos de supervisión están definidos como registros estáticos dentro del script. Antes de utilizarlos como información oficial, es necesario verificar individualmente su procedencia y exactitud.
+- El script utiliza operaciones de actualización/inserción (*upsert*) y no elimina automáticamente documentos antiguos que ya no estén presentes en los archivos de entrada.
+- El informe describe una colección de perfiles con el nombre `perfil_bancos`; el script actualmente publicado utiliza `perfiles_entidad`. Revisa esta diferencia al comparar el informe con la implementación.
 
-## Posibles mejoras
+## Abrir el archivo de Power BI
 
-- Añadir pruebas automatizadas para las validaciones y las transformaciones.
-- Incorporar un registro de ejecución (*logging*) con conteos de filas leídas, rechazadas y cargadas.
-- Documentar la procedencia, fecha de corte y significado de cada variable de los archivos fuente.
-- Definir una estrategia explícita para eliminar o marcar registros que desaparezcan de las fuentes.
+Consulta [powerbi/README.md](powerbi/README.md) antes de abrir el archivo. El PBIX utiliza una conexión a PostgreSQL local, por lo que debes configurar una instancia y una base compatible con el modelo del proyecto.
 
-## Aprendizajes
+## Documentación
 
-El proyecto aborda problemas habituales de ingeniería de datos: validación de archivos, normalización de datos tabulares, configuración segura de credenciales, modelado documental y carga repetible en una base NoSQL.
+- [Informe completo](docs/Informe_Proyecto_Financiero.pdf)
+- [Presentación](docs/Presentacion_Proyecto_Financiero.pdf)
+- [Notas sobre los documentos](docs/README.md)
+- [Notas de configuración de Power BI](powerbi/README.md)
+
+## Equipo
+
+- Martín Andrade
+- Karen Valverde
+- Sebastián Arellano
+- Gabriel Vera
+
+---
+
+Proyecto académico desarrollado en la PUCE. La información y los resultados deben interpretarse dentro del alcance, los periodos y las fuentes descritos en el informe.
