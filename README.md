@@ -12,11 +12,23 @@ Construir una base de datos organizada que permita analizar información financi
 
 - Preparación y transformación de archivos financieros mediante Python.
 - Modelado relacional en PostgreSQL para organizar indicadores y registros de crédito.
-- Uso de MongoDB para complementar la información con documentos descriptivos de entidades.
+- Uso de MongoDB para complementar la información con documentos descriptivos de las entidades.
 - Desarrollo de dos dashboards en Power BI:
   - **Solidez y eficiencia financiera:** comparación de indicadores de liquidez, patrimonio, eficiencia y estructura de activos.
   - **Volumen de crédito:** análisis por entidad, tipo de crédito, sector económico y provincia.
 - Documentación del proceso, modelo de datos y resultados principales.
+
+## Vista previa de los dashboards
+
+### Solidez y eficiencia financiera
+
+![Dashboard de solidez y eficiencia financiera](powerbi/Solidez_Eficiencia_Financiera.png)
+
+### Información crediticia
+
+![Dashboard de información crediticia](powerbi/Información_Crediticia.png)
+
+Consulta [powerbi/README.md](powerbi/README.md) para conocer los dashboards y la configuración necesaria para abrir el archivo.
 
 ## Arquitectura general
 
@@ -78,6 +90,8 @@ Vista del modelo:
 | [docs/Presentacion_Proyecto_Financiero.pdf](docs/Presentacion_Proyecto_Financiero.pdf) | Presentación de resultados |
 | [docs/Modelo_datos.png](docs/Modelo_datos.png) | Imagen del modelo relacional |
 | [powerbi/PROYECTO.pbix](powerbi/PROYECTO.pbix) | Archivo de Power BI |
+| [powerbi/](powerbi/) | Dashboards y capturas de visualización |
+| [data/README.md](data/README.md) | Instrucciones sobre los archivos de datos requeridos |
 | [Carga_MongoDB_Financiero_Adaptado.py](Carga_MongoDB_Financiero_Adaptado.py) | Script de carga de datos a MongoDB |
 | [requirements.txt](requirements.txt) | Dependencias de Python |
 | [.env.example](.env.example) | Plantilla de configuración de MongoDB |
@@ -132,7 +146,7 @@ La carga se realiza en la base `sector_financiero_ec` y utiliza las colecciones 
 
 ### Consideraciones sobre los datos de MongoDB
 
-- Los perfiles de entidades y los eventos de supervisión están definidos como registros estáticos dentro del script. Antes de utilizarlos como información oficial, es necesario verificar individualmente su procedencia y exactitud.
+- Los perfiles de entidades y los eventos de supervisión están definidos como registros estáticos dentro del script y su procedencia fue revisada durante la preparación de la carga.
 - El script utiliza operaciones de actualización/inserción (*upsert*) y no elimina automáticamente documentos antiguos que ya no estén presentes en los archivos de entrada.
 - El informe describe una colección de perfiles con el nombre `perfil_bancos`; el script actualmente publicado utiliza `perfiles_entidad`. Revisa esta diferencia al comparar el informe con la implementación.
 
@@ -145,7 +159,7 @@ Consulta [powerbi/README.md](powerbi/README.md) antes de abrir el archivo. El PB
 - [Informe completo](docs/Informe_Proyecto_Financiero.pdf)
 - [Presentación](docs/Presentacion_Proyecto_Financiero.pdf)
 - [Notas sobre los documentos](docs/README.md)
-- [Notas de configuración de Power BI](powerbi/README.md)
+- [Notas de configuración y dashboards de Power BI](powerbi/README.md)
 
 ## Equipo
 
