@@ -130,13 +130,13 @@ pip install -r requirements.txt
 
 Crea un archivo local `.env` a partir de `.env.example` y configura tu propia variable `MONGO_URI`. No subas el archivo `.env` al repositorio.
 
-Coloca en la carpeta `data/` estos archivos:
+Coloca en la carpeta `data/` los archivos anuales de volumen de crédito de 2023, 2024 y 2025. Antes de ejecutar el script, renómbralos con esta convención interna del equipo:
 
 - `VOLUMEN_CREDITO_2023.xlsx`
 - `VOLUMEN_CREDITO_2024.xlsx`
 - `VOLUMEN_CREDITO_2025.xlsx`
 
-El script espera una hoja llamada `Volumen de Crédito` y las columnas que valida en el código. Ejecuta desde la raíz:
+Estos nombres son los que espera el script y pueden diferir de los nombres originales con los que se descargan los archivos desde el portal. La guía de [data/README.md](data/README.md) también documenta los boletines financieros utilizados para los indicadores de solidez y eficiencia. El script espera una hoja llamada `Volumen de Crédito` y las columnas que valida en el código. Ejecuta desde la raíz:
 
 ```bash
 python Carga_MongoDB_Financiero_Adaptado.py
